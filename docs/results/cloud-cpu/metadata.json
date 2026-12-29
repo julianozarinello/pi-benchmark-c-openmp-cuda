@@ -1,0 +1,369 @@
+{
+  "started_at_utc": "2026-12-29T22:18:11.660796+00:00",
+  "source_commit": "55ab1374727a01e8a6169556f041d7497bc5d080",
+  "working_tree_dirty": true,
+  "binary_sha256": "ec20e7fdc9352d5e3c8651069e15d66e3bbeee8c9be842bfc749289816a353f2",
+  "source_sha256": {
+    "src/cpu.c": "cf6e99ebc0559b66c873e096d08cf57047c3477cf67b4a782d0ba5885ae019a2",
+    "src/cuda.cu": "1ee63016d988bea64c85835daa8eee6298abe9206625e3ba66170772644ece47",
+    "src/main.c": "49f32d6acd6e660fd49177825ee90304684a16cce1a7001cedd57442f475ca8f",
+    "include/pi.h": "0c19dda10e2ac8378bc6526c0767a1a74b7058bbe7c04a469b2c42f361ebb138",
+    "tools/collect_results.py": "624522c001bd37a68b54bf32f1d23bbf75c27ae776a822b540fce06387db6a03",
+    "tools/plot_results.py": "419df5091f1775a1ab430d580658ed430330a09c14a13f00268ec7480c173050"
+  },
+  "system": "Linux 6.18.64 x86_64",
+  "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+  "logical_cpus_visible": 3,
+  "affinity_cpus": [
+    0,
+    1,
+    2
+  ],
+  "cgroup_cpu_max": "200000 100000",
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "nvcc": null,
+  "gpu": null,
+  "build_notes": "make CFLAGS=-O3,-std=c11,-Wall,-Wextra,-Wpedantic,-Werror; GCC 14.2.0; OpenMP -fopenmp; sem fast-math",
+  "environment": {
+    "OMP_PROC_BIND": "true",
+    "OMP_PLACES": "cores"
+  },
+  "terms": [
+    10000,
+    100000,
+    1000000,
+    10000000,
+    100000000
+  ],
+  "requested_threads": [
+    1,
+    2,
+    4
+  ],
+  "repeats": 9,
+  "cuda_measured": false,
+  "order": "N crescente; serial; OpenMP por threads crescentes; CUDA opcional",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "10000",
+        "--repeats",
+        "9",
+        "--backend",
+        "serial",
+        "--threads",
+        "1",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n10000-serial-t1.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "10000",
+        "--repeats",
+        "9",
+        "--backend",
+        "openmp",
+        "--threads",
+        "1",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n10000-openmp-t1.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "10000",
+        "--repeats",
+        "9",
+        "--backend",
+        "openmp",
+        "--threads",
+        "2",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n10000-openmp-t2.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "10000",
+        "--repeats",
+        "9",
+        "--backend",
+        "openmp",
+        "--threads",
+        "4",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n10000-openmp-t4.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "100000",
+        "--repeats",
+        "9",
+        "--backend",
+        "serial",
+        "--threads",
+        "1",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n100000-serial-t1.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "100000",
+        "--repeats",
+        "9",
+        "--backend",
+        "openmp",
+        "--threads",
+        "1",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n100000-openmp-t1.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "100000",
+        "--repeats",
+        "9",
+        "--backend",
+        "openmp",
+        "--threads",
+        "2",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n100000-openmp-t2.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "100000",
+        "--repeats",
+        "9",
+        "--backend",
+        "openmp",
+        "--threads",
+        "4",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n100000-openmp-t4.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "1000000",
+        "--repeats",
+        "9",
+        "--backend",
+        "serial",
+        "--threads",
+        "1",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n1000000-serial-t1.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "1000000",
+        "--repeats",
+        "9",
+        "--backend",
+        "openmp",
+        "--threads",
+        "1",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n1000000-openmp-t1.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "1000000",
+        "--repeats",
+        "9",
+        "--backend",
+        "openmp",
+        "--threads",
+        "2",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n1000000-openmp-t2.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "1000000",
+        "--repeats",
+        "9",
+        "--backend",
+        "openmp",
+        "--threads",
+        "4",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n1000000-openmp-t4.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "10000000",
+        "--repeats",
+        "9",
+        "--backend",
+        "serial",
+        "--threads",
+        "1",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n10000000-serial-t1.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "10000000",
+        "--repeats",
+        "9",
+        "--backend",
+        "openmp",
+        "--threads",
+        "1",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n10000000-openmp-t1.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "10000000",
+        "--repeats",
+        "9",
+        "--backend",
+        "openmp",
+        "--threads",
+        "2",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n10000000-openmp-t2.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "10000000",
+        "--repeats",
+        "9",
+        "--backend",
+        "openmp",
+        "--threads",
+        "4",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n10000000-openmp-t4.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "100000000",
+        "--repeats",
+        "9",
+        "--backend",
+        "serial",
+        "--threads",
+        "1",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n100000000-serial-t1.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "100000000",
+        "--repeats",
+        "9",
+        "--backend",
+        "openmp",
+        "--threads",
+        "1",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n100000000-openmp-t1.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "100000000",
+        "--repeats",
+        "9",
+        "--backend",
+        "openmp",
+        "--threads",
+        "2",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n100000000-openmp-t2.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/pi-benchmark-c-openmp-cuda/build/pi-bench",
+        "--terms",
+        "100000000",
+        "--repeats",
+        "9",
+        "--backend",
+        "openmp",
+        "--threads",
+        "4",
+        "--csv",
+        "/workspace/pi-benchmark-c-openmp-cuda/docs/results/cloud-cpu/raw/n100000000-openmp-t4.csv"
+      ],
+      "returncode": 0
+    }
+  ],
+  "finished_at_utc": "2026-12-29T22:18:16.081628+00:00"
+}

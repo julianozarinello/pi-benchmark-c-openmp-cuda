@@ -52,6 +52,15 @@ class BenchmarkTests(unittest.TestCase):
                     self.assertLessEqual(float(row["median_s"]), float(row["max_s"]))
                     self.assertAlmostEqual(float(row["speedup"]),
                                            float(rows[0]["median_s"])/float(row["median_s"]))
+                    saved = float(rows[0]["median_s"]) - float(row["median_s"])
+                    self.assertAlmostEqual(float(row["seconds_saved"]), saved)
+                    self.assertAlmostEqual(float(row["time_reduction_pct"]),
+                                           100 * saved / float(rows[0]["median_s"]))
+                    if row["backend"] == "cuda":
+                        self.assertEqual(row["cpu_efficiency"], "")
+                    else:
+                        self.assertAlmostEqual(float(row["cpu_efficiency"]),
+                                               float(row["speedup"]) / int(row["workers"]))
                     if row["backend"] == "cuda":
                         self.assertGreater(float(row["kernel_s"]), 0)
                     else:
@@ -66,6 +75,8 @@ class BenchmarkTests(unittest.TestCase):
             self.assertAlmostEqual(float(row["median_s"]),
                                    (float(row["min_s"])+float(row["max_s"]))/2)
             self.assertEqual(row["speedup"], "1" if backend == "serial" else "")
+            for field in ["seconds_saved", "time_reduction_pct"]:
+                self.assertEqual(row[field], "0" if backend == "serial" else "")
             if backend != "cuda":
                 self.assertEqual(row["workers"], "1")
 

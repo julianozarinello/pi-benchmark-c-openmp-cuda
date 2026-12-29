@@ -1,0 +1,4 @@
+Série de Leibniz | termos: 10000000 | repetições: 9
+Um aquecimento completo por método, excluído das medições.
+Método  Workers                  PI   Erro abs.  Mediana (s)  Mínimo (s)  Máximo (s)   Speedup Redução (%)
+openmp         4   3.141592553589743   1.000e-07   0.00734917   0.00722781   0.00864045       n/a         n/a

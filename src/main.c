@@ -93,12 +93,12 @@ int main(int argc, char **argv)
     if (csv_path) {
         csv = fopen(csv_path, "w");
         if (!csv) { perror(csv_path); goto failure; }
-        fprintf(csv, "backend,terms,repeats,workers,pi,abs_error,median_s,min_s,max_s,speedup,kernel_s\n");
+        fprintf(csv, "backend,terms,repeats,workers,pi,abs_error,median_s,min_s,max_s,speedup,kernel_s,seconds_saved,time_reduction_pct,cpu_efficiency\n");
     }
     printf("Série de Leibniz | termos: %" PRIu64 " | repetições: %d\n", terms, repeats);
     printf("Um aquecimento completo por método, excluído das medições.\n");
-    printf("%-8s %7s %19s %11s %12s %12s %12s %9s\n",
-           "Método", "Workers", "PI", "Erro abs.", "Mediana (s)", "Mínimo (s)", "Máximo (s)", "Speedup");
+    printf("%-8s %7s %19s %11s %12s %12s %12s %9s %11s\n",
+           "Método", "Workers", "PI", "Erro abs.", "Mediana (s)", "Mínimo (s)", "Máximo (s)", "Speedup", "Redução (%)");
     const char *names[] = {"serial", "openmp", "cuda"};
     double serial_median = 0.0;
     for (int method = 0; method < 3; ++method) {
@@ -129,13 +129,24 @@ int main(int argc, char **argv)
                               (selected.seconds + samples[repeats / 2 - 1].seconds) / 2.0;
         if (method == 0) serial_median = median;
         const double speedup = serial_median > 0.0 ? serial_median / median : 0.0;
+        const double saved = serial_median - median;
+        const double reduction_pct = speedup > 0.0 ? 100.0 * saved / serial_median : 0.0;
         const double error = fabs(selected.pi - acos(-1.0));
         char speedup_text[32];
+        char reduction_text[32];
         if (speedup > 0.0) snprintf(speedup_text, sizeof(speedup_text), "%.3fx", speedup);
         else snprintf(speedup_text, sizeof(speedup_text), "n/a");
-        printf("%-8s %7d %19.15f %11.3e %12.6g %12.6g %12.6g %9s\n",
+        if (speedup > 0.0) snprintf(reduction_text, sizeof(reduction_text), "%+.2f", reduction_pct);
+        else snprintf(reduction_text, sizeof(reduction_text), "n/a");
+        printf("%-8s %7d %19.15f %11.3e %12.6g %12.6g %12.6g %9s %11s\n",
                names[method], selected.workers, selected.pi, error, median,
-               samples[0].seconds, samples[repeats - 1].seconds, speedup_text);
+               samples[0].seconds, samples[repeats - 1].seconds, speedup_text, reduction_text);
+        if (method != 0 && speedup > 0.0) {
+            printf("  Economia frente ao serial: %+.6g s", saved);
+            if (method == 1)
+                printf(" | Eficiência CPU: %.2f%%", 100.0 * speedup / selected.workers);
+            putchar('\n');
+        }
         if (method == 2)
             printf("  Intervalo GPU da amostra central: %.6g s (eventos CUDA).\n", selected.kernel_seconds);
         if (csv) {
@@ -145,6 +156,13 @@ int main(int argc, char **argv)
             if (speedup > 0.0) fprintf(csv, "%.17g", speedup);
             fputc(',', csv);
             if (method == 2) fprintf(csv, "%.17g", selected.kernel_seconds);
+            fputc(',', csv);
+            if (speedup > 0.0) fprintf(csv, "%.17g", saved);
+            fputc(',', csv);
+            if (speedup > 0.0) fprintf(csv, "%.17g", reduction_pct);
+            fputc(',', csv);
+            if (speedup > 0.0 && method != 2)
+                fprintf(csv, "%.17g", speedup / selected.workers);
             fputc('\n', csv);
         }
     }

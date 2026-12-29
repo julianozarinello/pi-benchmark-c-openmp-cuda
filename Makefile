@@ -35,6 +35,7 @@ build/pi-bench-cuda: build/main-cuda.o build/cpu.o build/cuda.o
 
 test: all
 	python3 tests/test_benchmark.py build/pi-bench
+	python3 tests/test_collection.py
 
 # Requer GPU e driver; valida também reduções com vários blocos.
 test-cuda: cuda

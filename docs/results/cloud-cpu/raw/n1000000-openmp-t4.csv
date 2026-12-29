@@ -1,0 +1,2 @@
+backend,terms,repeats,workers,pi,abs_error,median_s,min_s,max_s,speedup,kernel_s,seconds_saved,time_reduction_pct,cpu_efficiency
+openmp,1000000,9,4,3.141591653589781,1.0000000121301866e-06,0.00078031200007444568,0.00059724499999447289,0.0011390549999532595,,,,,

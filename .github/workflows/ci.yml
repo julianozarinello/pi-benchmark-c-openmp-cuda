@@ -9,6 +9,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compilar e testar C / OpenMP
         run: make test CFLAGS='-O3 -std=c11 -Wall -Wextra -Wpedantic -Werror'
+      - name: Validar exportação dos gráficos
+        run: |
+          python3 -m pip install -r requirements-plots.txt
+          python3 tools/plot_results.py docs/results/cloud-cpu/summary.csv --out build/comparacao
   cuda-build:
     runs-on: ubuntu-latest
     container: nvidia/cuda:12.6.3-devel-ubuntu24.04

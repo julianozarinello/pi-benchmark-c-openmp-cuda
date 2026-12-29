@@ -1,0 +1,2 @@
+backend,terms,repeats,workers,pi,abs_error,median_s,min_s,max_s,speedup,kernel_s,seconds_saved,time_reduction_pct,cpu_efficiency
+serial,1000000,9,1,3.1415916535897743,1.0000000187915248e-06,0.0010460140000532192,0.0010096890000568237,0.0011471669999991718,1,,0,0,1
